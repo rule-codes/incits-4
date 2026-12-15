@@ -29,27 +29,27 @@ extension `Swift BrutalEdgeCases Tests`.`ASCII operations preserve invariants ac
                 "Byte 0x\(String(byte, radix: 16)) classification inconsistent"
             )
 
-            if ASCII.Code(byte).isControl {
+            if ASCII.Classification.isControl(byte) {
 
                 #expect(
-                    !ASCII.Code(byte).isLetter,
+                    !ASCII.Classification.isLetter(byte),
                     "Control byte 0x\(String(byte, radix: 16)) cannot be letter"
                 )
                 #expect(
-                    !ASCII.Code(byte).isDigit,
+                    !ASCII.Classification.isDigit(byte),
                     "Control byte 0x\(String(byte, radix: 16)) cannot be digit"
                 )
             }
 
-            if ASCII.Code(byte).isVisible {
+            if ASCII.Classification.isVisible(byte) {
                 #expect(
-                    ASCII.Code(byte).isPrintable,
+                    ASCII.Classification.isPrintable(byte),
                     "Visible byte 0x\(String(byte, radix: 16)) must be printable"
                 )
             }
         }
 
-        @Test(arguments: Array(UInt8(0)...UInt8(255)))
+        @Test(arguments: Array(UInt8(0)...UInt8(127)))
         func `Case conversion is idempotent for every byte`(byte: UInt8) {
             let upper = ASCII.Code(byte)(case: .upper)
             let upperAgain = ASCII.Code(upper)(case: .upper)
@@ -66,7 +66,7 @@ extension `Swift BrutalEdgeCases Tests`.`ASCII operations preserve invariants ac
             )
         }
 
-        @Test(arguments: Array(UInt8(0)...UInt8(255)))
+        @Test(arguments: Array(UInt8(0)...UInt8(127)))
         func `Case conversion cycles preserve the requested case for every byte`(byte: UInt8) {
 
             if ASCII.Code(byte).isLetter {

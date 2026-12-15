@@ -42,8 +42,8 @@ extension `Swift EdgeCases Tests`.`ASCII operations respect character boundaries
 
             let extendedASCII: UInt8 = 0x80
             #expect(!isAllASCII([Byte(bitPattern: extendedASCII)]))
-            #expect(!ASCII.Code(extendedASCII).isControl)
-            #expect(!ASCII.Code(extendedASCII).isPrintable)
+            #expect(!ASCII.Classification.isControl(extendedASCII))
+            #expect(!ASCII.Classification.isPrintable(extendedASCII))
         }
 
         @Test

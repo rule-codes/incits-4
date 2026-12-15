@@ -273,79 +273,57 @@ extension INCITS.`4`.`1986`.ASCII where Source: StringProtocol {
 
     @inlinable
     public var isAllWhitespace: Bool {
-        ASCII::ASCII.Classification.isAllWhitespace(
-            source.utf8.lazy.map { (byte: UInt8) -> ASCII::ASCII.Code in .init(byte) }
-        )
+        source.utf8.allSatisfy { ASCII::ASCII.Classification.isWhitespace($0) }
     }
 
     @inlinable
     public var isAllDigits: Bool {
-        ASCII::ASCII.Classification.isAllDigits(
-            source.utf8.lazy.map { (byte: UInt8) -> ASCII::ASCII.Code in .init(byte) }
-        )
+        source.utf8.allSatisfy { ASCII::ASCII.Classification.isDigit($0) }
     }
 
     @inlinable
     public var isAllLetters: Bool {
-        ASCII::ASCII.Classification.isAllLetters(
-            source.utf8.lazy.map { (byte: UInt8) -> ASCII::ASCII.Code in .init(byte) }
-        )
+        source.utf8.allSatisfy { ASCII::ASCII.Classification.isLetter($0) }
     }
 
     @inlinable
     public var isAllAlphanumeric: Bool {
-        ASCII::ASCII.Classification.isAllAlphanumeric(
-            source.utf8.lazy.map { (byte: UInt8) -> ASCII::ASCII.Code in .init(byte) }
-        )
+        source.utf8.allSatisfy { ASCII::ASCII.Classification.isAlphanumeric($0) }
     }
 
     @inlinable
     public var isAllControl: Bool {
-        ASCII::ASCII.Classification.isAllControl(
-            source.utf8.lazy.map { (byte: UInt8) -> ASCII::ASCII.Code in .init(byte) }
-        )
+        source.utf8.allSatisfy { ASCII::ASCII.Classification.isControl($0) }
     }
 
     @inlinable
     public var isAllVisible: Bool {
-        ASCII::ASCII.Classification.isAllVisible(
-            source.utf8.lazy.map { (byte: UInt8) -> ASCII::ASCII.Code in .init(byte) }
-        )
+        source.utf8.allSatisfy { ASCII::ASCII.Classification.isVisible($0) }
     }
 
     @inlinable
     public var isAllPrintable: Bool {
-        ASCII::ASCII.Classification.isAllPrintable(
-            source.utf8.lazy.map { (byte: UInt8) -> ASCII::ASCII.Code in .init(byte) }
-        )
+        source.utf8.allSatisfy { ASCII::ASCII.Classification.isPrintable($0) }
     }
 
     @inlinable
     public var isAllLowercase: Bool {
-        ASCII::ASCII.Classification.isAllLowercase(
-            source.utf8.lazy.map { (byte: UInt8) -> ASCII::ASCII.Code in .init(byte) }
-        )
+        !source.utf8.contains { ASCII::ASCII.Classification.isUppercase($0) }
     }
 
     @inlinable
     public var isAllUppercase: Bool {
-        ASCII::ASCII.Classification.isAllUppercase(
-            source.utf8.lazy.map { (byte: UInt8) -> ASCII::ASCII.Code in .init(byte) }
-        )
+        !source.utf8.contains { ASCII::ASCII.Classification.isLowercase($0) }
     }
 
     @inlinable
     public var containsNonASCII: Bool {
-        ASCII::ASCII.Classification.hasNonASCII(
-            source.utf8.lazy.map { (byte: UInt8) -> ASCII::ASCII.Code in .init(byte) }
-        )
+        source.utf8.contains { $0 >= 0x80 }
     }
 
     @inlinable
     public var containsHexDigit: Bool {
-        ASCII::ASCII.Classification.hasHexDigit(
-            source.utf8.lazy.map { (byte: UInt8) -> ASCII::ASCII.Code in .init(byte) }
-        )
+        source.utf8.contains { ASCII::ASCII.Classification.isHexDigit($0) }
     }
 
     @inlinable
