@@ -54,15 +54,6 @@ extension INCITS.`4`.`1986`.ASCII
 where Source: Swift::Collection, Source.Element == ASCII::ASCII.Code {
 
     @inlinable
-    public func trimming(_ characterSet: Set<ASCII::ASCII.Code>) -> Source.SubSequence {
-        source.trimming(characterSet)
-    }
-}
-
-extension INCITS.`4`.`1986`.ASCII
-where Source: Swift::Collection, Source.Element == ASCII::ASCII.Code {
-
-    @inlinable
     public func elementsEqualCaseInsensitive<Other: Swift::Collection>(
         _ other: Other
     ) -> Bool where Other.Element == ASCII::ASCII.Code {

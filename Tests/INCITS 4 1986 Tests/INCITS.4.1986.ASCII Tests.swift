@@ -28,12 +28,6 @@ extension `INCITS.4.1986.ASCII Tests`.`INCITS views expose code and string opera
             #expect(codes.ascii.lowercased() == expected)
         }
 
-        @Test func `Trimming removes matching codes from both ends`() {
-            let codes = [ASCII::ASCII.Code](ascii: "  Hi  ")!
-            let trimmed = codes.ascii.trimming([.sp])
-            #expect(Array(trimmed) == [ASCII::ASCII.Code](ascii: "Hi")!)
-        }
-
         @Test func `ElementsEqualCaseInsensitive matches differing case`() {
             let header = [ASCII::ASCII.Code](ascii: "Content-Type")!
             let lower = [ASCII::ASCII.Code](ascii: "content-type")!
@@ -133,12 +127,6 @@ extension `INCITS.4.1986.ASCII Tests`.`INCITS views expose code and string opera
         @Test func `Code collection containsNonASCII is always false`() {
             let codes = [ASCII::ASCII.Code](ascii: "hello")!
             #expect(!codes.ascii.containsNonASCII)
-        }
-
-        @Test func `Trimming an all-matching collection returns an empty subsequence`() {
-            let codes = [ASCII::ASCII.Code](ascii: "   ")!
-            let trimmed = codes.ascii.trimming([.sp])
-            #expect(trimmed.isEmpty)
         }
 
         @Test func `LineRanges on an empty collection returns no ranges`() {
