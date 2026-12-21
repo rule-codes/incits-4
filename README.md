@@ -1,15 +1,49 @@
 # incits-4-1986
 
-Use this package when you want US-ASCII operations, named after INCITS 4-1986, on Swift strings, substrings and arrays of `ASCII.Code`: checking that text is ASCII, classifying it, changing the case of its letters, detecting its line endings and splitting it into lines. Start from `INCITS.`4`.`1986`.ASCII`, which you reach through the `ascii` member of a string, a substring or a collection of `ASCII.Code`. If you work with single bytes, or need number parsing or line ending normalization on its own, use ascii, which this package builds on.
+Use this package when you want US-ASCII operations, named after INCITS 4-1986, on Swift strings, substrings and arrays of ASCII.Code: checking that text is ASCII, classifying it, changing the case of its letters, detecting its line endings and splitting it into lines.
 
-## Laws
+Class: standard.
 
-- A string predicate looks at the string's UTF-8 bytes. Any character outside ASCII makes `INCITS.`4`.`1986`.ASCII.isAllLetters` and the other `isAll` predicates false, except `INCITS.`4`.`1986`.ASCII.isAllLowercase` and `INCITS.`4`.`1986`.ASCII.isAllUppercase`. Those two look only at ASCII letters, so `café` is all lowercase and `123` is both.
-- Every `isAll` predicate holds for empty input. `INCITS.`4`.`1986`.ASCII.containsHexDigit` does not.
-- Case conversion of a string changes only A to Z and a to z. Every other character, including non-ASCII ones, comes back unchanged.
-- `INCITS.`4`.`1986`.ASCII.detectedLineEnding()` reports CRLF if a CR is followed by LF anywhere in the text. Otherwise it reports CR if there is a lone CR, then LF if there is an LF, and nil when there is no line ending.
-- `INCITS.`4`.`1986`.ASCII.containsMixedLineEndings` treats CRLF, a lone CR and a lone LF as three different styles, and is true when more than one of them occurs.
-- `INCITS.`4`.`1986`.ASCII.lineRanges(estimatedLineCount:)` ends a line at CRLF, a lone CR or a lone LF, and leaves the line ending out of the range. A line ending at the very end does not start an empty last line, and empty input has no lines.
-- `INCITS.`4`.`1986`.ASCII.elementsEqualCaseInsensitive(_:)` and `INCITS.`4`.`1986`.ASCII.hasPrefix(caseInsensitive:)` fold only ASCII letters.
-- `Set<Character>.ascii.whitespaces` (`INCITS.`4`.`1986`.Characters.whitespaces`) holds SPACE, HT, LF and CR, and also the CRLF pair, because Swift treats CRLF as a single `Character`. VT, FF and non-ASCII spaces are not whitespace.
-- Converting text to `ASCII.Code` values fails with nil if any character is outside ASCII. The `unchecked` conversions do not check.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/incits-4-1986", branch: "main")`
+- `.product(name: "INCITS 4 1986", package: "incits-4-1986")`
+
+## Products
+
+- `INCITS 4 1986` (library)
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### INCITS_4_1986
+
+- `Array.ASCII` (enum)
+- `INCITS.4` (enum)
+- `INCITS.4.1986` (enum)
+- `INCITS.4.1986.ASCII` (struct)
+- `INCITS.4.1986.ASCII.LineRange` (typealias)
+- `INCITS.4.1986.Case` (typealias)
+- `INCITS.4.1986.Character` (typealias)
+- `INCITS.4.1986.Characters` (enum)
+- `INCITS.4.1986.Classification` (typealias)
+- `INCITS.4.1986.FormatEffectors` (enum)
+- `INCITS.4.1986.FormatEffectors.Line` (typealias)
+- `INCITS.4.1986.LineEnding` (enum)
+- `INCITS.4.1986.LineEnding.Detection` (enum)
+- `INCITS.4.1986.Numeric` (enum)
+- `INCITS.4.1986.Numeric.Decimal` (typealias)
+- `INCITS.4.1986.Numeric.Hexadecimal` (typealias)
+- `INCITS.4.1986.SPACE` (typealias)
+- `INCITS.4.1986.Text` (enum)
+- `INCITS.4.1986.Text.Classification` (enum)
+- `StringProtocol.ASCII` (typealias)
