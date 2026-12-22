@@ -163,3 +163,17 @@ extension `INCITS.41986.ASCII Tests`.`INCITS views expose code and string operat
 
     @Suite struct `INCITS views integrates with its consumers` {}
 }
+
+extension `INCITS.41986.ASCII Tests`.`INCITS views expose code and string operations` {
+    @Test(arguments: ["", " \t\r\n", "az09", "AZ", "\u{0}\u{1F}\u{7F}", "!~", " ~", "g", "G7", "no hex: ^"])
+    func `the predicates over codes agree with the predicates over text`(_ text: String) {
+        let codes = INCITS.`41986`.ASCII(text.utf8.map { ASCII::ASCII.Code($0) })
+        let string = INCITS.`41986`.ASCII(text)
+        #expect(codes.isAllWhitespace == string.isAllWhitespace)
+        #expect(codes.isAllAlphanumeric == string.isAllAlphanumeric)
+        #expect(codes.isAllControl == string.isAllControl)
+        #expect(codes.isAllVisible == string.isAllVisible)
+        #expect(codes.isAllPrintable == string.isAllPrintable)
+        #expect(codes.containsHexDigit == string.containsHexDigit)
+    }
+}

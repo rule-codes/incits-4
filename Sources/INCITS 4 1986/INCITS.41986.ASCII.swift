@@ -18,16 +18,8 @@ extension INCITS.`41986`.ASCII
 where Source: Swift::Collection, Source.Element == ASCII::ASCII.Code {
 
     @inlinable
-    public var bytes: Source { source }
-
-    @inlinable
     public var isAllASCII: Bool {
         true
-    }
-
-    @inlinable
-    public func callAsFunction() -> [ASCII::ASCII.Code]? {
-        Array(source)
     }
 }
 
@@ -102,9 +94,9 @@ where Source: Swift::Collection, Source.Element == ASCII::ASCII.Code {
     public typealias LineRange = Range<Source.Index>
 
     @inlinable
-    public func lineRanges(estimatedLineCount: Cardinal? = nil) -> [LineRange] {
+    public func lineRanges() -> [LineRange] {
         var ranges: [LineRange] = []
-        ranges.reserveCapacity(estimatedLineCount.map { Int(bitPattern: $0) } ?? lineCount)
+        ranges.reserveCapacity(lineCount)
         forEachLine { ranges.append($0) }
         return ranges
     }
@@ -224,9 +216,6 @@ where Source: Swift::Collection, Source.Element == ASCII::ASCII.Code {
 extension INCITS.`41986`.ASCII where Source: StringProtocol {
 
     @inlinable
-    public var value: Source { source }
-
-    @inlinable
     public var isAllASCII: Bool {
         INCITS.`41986`.Text.Classification.isAllASCII(source)
     }
@@ -344,3 +333,7 @@ extension INCITS.`41986`.ASCII where Source: StringProtocol {
         Source(decoding: bytes, as: UTF8.self)
     }
 }
+
+extension INCITS.`41986`.ASCII: Swift.Sendable where Source: Swift.Sendable {}
+extension INCITS.`41986`.ASCII: Swift.Equatable where Source: Swift.Equatable {}
+extension INCITS.`41986`.ASCII: Swift.Hashable where Source: Swift.Hashable {}
