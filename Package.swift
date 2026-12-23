@@ -3,7 +3,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "incits-4-1986",
+    name: "incits-4",
     platforms: [
         .macOS(.v27),
         .iOS(.v27),
@@ -13,8 +13,8 @@ let package = Package(
     ],
     products: [
         .library(
-            name: "INCITS 4 1986",
-            targets: ["INCITS 4 1986"]
+            name: "INCITS 4",
+            targets: ["INCITS 4"]
         )
     ],
     dependencies: [
@@ -31,7 +31,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "INCITS 4 1986",
+            name: "INCITS 4",
             dependencies: [
                 .product(name: "INCITS", package: "incits"),
                 .product(
@@ -45,9 +45,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "INCITS 4 1986 Tests",
+            name: "INCITS 4 Tests",
             dependencies: [
-                .target(name: "INCITS 4 1986"),
+                .target(name: "INCITS 4"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
