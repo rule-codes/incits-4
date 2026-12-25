@@ -29,11 +29,11 @@ extension `Case conversion maps ASCII letters to the requested case` {
         }
 
         @Test
-        func `Array case conversion matches String case conversion`() {
+        func `Array case conversion matches String case conversion`() throws {
             let str = "Hello World"
             let strUpper = str.ascii(case: .upper)
 
-            let codes: [ASCII.Code] = [ASCII.Code].ascii.unchecked(str)
+            let codes = try #require([ASCII.Code](ascii: str))
             let bytesUpper = String.ascii.unchecked(
                 codes.ascii(case: .upper).map(\.underlying)
             )

@@ -28,10 +28,6 @@ extension [ASCII::ASCII.Code] {
 
 extension [ASCII::ASCII.Code].ASCII {
 
-    public static func unchecked(_ s: some StringProtocol) -> [ASCII::ASCII.Code] {
-        s.utf8.map { (byte: UInt8) -> ASCII::ASCII.Code in .init(byte) }
-    }
-
     public static var crlf: [ASCII::ASCII.Code] {
         [.cr, .lf]
     }

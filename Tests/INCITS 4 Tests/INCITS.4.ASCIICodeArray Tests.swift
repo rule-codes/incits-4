@@ -19,20 +19,13 @@ extension `INCITS.4.ASCIICodeArray Tests`.`Code arrays provide INCITS ASCII conv
 
         @Test func `Init ascii string fails for non-ASCII input`() {
             #expect([ASCII::ASCII.Code](ascii: "café") == nil)
+            #expect([ASCII::ASCII.Code](ascii: "é") == nil)
         }
 
         @Test func `Init ascii lineEnding produces the matching code sequence`() {
             #expect([ASCII::ASCII.Code](ascii: .lf) == [.lf])
             #expect([ASCII::ASCII.Code](ascii: .cr) == [.cr])
             #expect([ASCII::ASCII.Code](ascii: .crlf) == [.cr, .lf])
-        }
-
-        @Test func `Static ascii unchecked decodes without validation`() {
-            #expect(
-                [ASCII::ASCII.Code].ascii.unchecked("Hi") == [
-                    ASCII::ASCII.Code
-                ](ascii: "Hi")!
-            )
         }
 
         @Test func `Static ascii crlf is CR followed by LF`() {
@@ -52,10 +45,6 @@ extension `INCITS.4.ASCIICodeArray Tests`.`Code arrays provide INCITS ASCII conv
     @Suite struct `ASCII collection adapters handles empty inputs and boundary values` {
         @Test func `Init ascii string succeeds for an empty string`() {
             #expect([ASCII::ASCII.Code](ascii: "") == [])
-        }
-
-        @Test func `Static ascii unchecked on an empty string is empty`() {
-            #expect([ASCII::ASCII.Code].ascii.unchecked("").isEmpty)
         }
 
         @Test func `Static ascii whitespaces does not contain a non-whitespace code`() {
