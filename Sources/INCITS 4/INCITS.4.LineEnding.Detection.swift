@@ -2,7 +2,7 @@ import Standard_Library_Extensions
 
 extension INCITS.`4`.LineEnding {
 
-    @frozen public enum Detection {}
+    public enum Detection {}
 }
 
 extension INCITS.`4`.LineEnding.Detection {

@@ -1,6 +1,6 @@
 extension INCITS.`4` {
 
-    @frozen public enum Characters {}
+    public enum Characters {}
 }
 
 extension INCITS.`4`.Characters {

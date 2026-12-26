@@ -1,4 +1,4 @@
 extension INCITS.`4` {
 
-    @frozen public enum Numeric {}
+    public enum Numeric {}
 }

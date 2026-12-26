@@ -1,5 +1,5 @@
 extension INCITS.`4` {
-    @frozen public enum FormatEffectors {}
+    public enum FormatEffectors {}
 
     public static func normalized<C: Swift::Collection>(
         _ bytes: C,

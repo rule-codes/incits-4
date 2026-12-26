@@ -1,7 +1,7 @@
 public import INCITS
 
 extension INCITS {
-    @frozen public enum `4` {}
+    public enum `4` {}
 }
 
 extension INCITS.`4` {
