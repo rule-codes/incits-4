@@ -46,6 +46,47 @@ extension `INCITS.4.ASCII Tests`.`INCITS views expose code and string operations
             #expect(!header.ascii.elementsEqualCaseInsensitive(other))
         }
 
+        @Test func `ElementsEqualCaseInsensitive rejects other content of the same length`() {
+            let header = [ASCII::ASCII.Code](ascii: "Accept")!
+            let other = [ASCII::ASCII.Code](ascii: "acceqt")!
+            #expect(!header.ascii.elementsEqualCaseInsensitive(other))
+        }
+
+        @Test func `HasPrefix caseInsensitive rejects a prefix with other content`() {
+            let header = [ASCII::ASCII.Code](ascii: "Content-Type")!
+            let prefix = [ASCII::ASCII.Code](ascii: "content_")!
+            #expect(!header.ascii.hasPrefix(caseInsensitive: prefix))
+        }
+
+        @Test func `HasPrefix caseInsensitive accepts the whole source and nothing`() {
+            let header = [ASCII::ASCII.Code](ascii: "Content")!
+            #expect(header.ascii.hasPrefix(caseInsensitive: header))
+            #expect(header.ascii.hasPrefix(caseInsensitive: []))
+        }
+
+        @Test func `Code collection isAllUppercase follows the case of its letters`() {
+            #expect([ASCII::ASCII.Code](ascii: "HELLO")!.ascii.isAllUppercase)
+            #expect(![ASCII::ASCII.Code](ascii: "Hello")!.ascii.isAllUppercase)
+        }
+
+        @Test(
+            arguments: [
+                ("", []),
+                ("a", ["a"]),
+                ("\r\n", [""]),
+                ("\n\r", ["", ""]),
+                ("\r\r\n", ["", ""]),
+                ("\r\n\n", ["", ""]),
+                ("a\r\nb\rc\nd", ["a", "b", "c", "d"]),
+                ("a\r", ["a"]),
+            ] as [(String, [String])]
+        )
+        func `Lines end at CR, LF and CRLF, each once`(_ text: String, _ expected: [String]) {
+            let codes = [ASCII::ASCII.Code](ascii: text)!
+            #expect(codes.ascii.lines() == expected.map { [ASCII::ASCII.Code](ascii: $0)! })
+            #expect(codes.ascii.lineRanges().map { Array(codes[$0]) } == codes.ascii.lines())
+        }
+
         @Test func `HasPrefix caseInsensitive matches differing case prefix`() {
             let header = [ASCII::ASCII.Code](ascii: "Content-Type: text/plain")!
             let prefix = [ASCII::ASCII.Code](ascii: "content-type")!

@@ -71,17 +71,15 @@ where Source: Swift::Collection, Source.Element == ASCII::ASCII.Code {
     public func hasPrefix<Prefix: Swift::Collection>(
         caseInsensitive prefix: Prefix
     ) -> Bool where Prefix.Element == ASCII::ASCII.Code {
-        guard source.count >= prefix.count else { return false }
-
-        var sourceIndex = source.startIndex
+        var codes = source.makeIterator()
         for prefixCode in prefix {
             guard
-                INCITS.`4`.Case.Conversion.convert(source[sourceIndex], to: .lower)
+                let code = codes.next(),
+                INCITS.`4`.Case.Conversion.convert(code, to: .lower)
                     == INCITS.`4`.Case.Conversion.convert(prefixCode, to: .lower)
             else {
                 return false
             }
-            sourceIndex = source.index(after: sourceIndex)
         }
 
         return true
@@ -119,32 +117,19 @@ where Source: Swift::Collection, Source.Element == ASCII::ASCII.Code {
     @inlinable
     func forEachLine(_ body: (LineRange) -> Void) {
         var lineStart = source.startIndex
-        var index = source.startIndex
+        var isAfterCR = false
 
-        while index < source.endIndex {
+        for index in source.indices {
             let code = source[index]
-
-            if code == .cr {
-
+            if isAfterCR && code == .lf {
+                lineStart = source.index(after: index)
+                isAfterCR = false
+                continue
+            }
+            isAfterCR = code == .cr
+            if isAfterCR || code == .lf {
                 body(lineStart..<index)
-
-                let next = source.index(after: index)
-                index =
-                    if next < source.endIndex && source[next] == .lf {
-
-                        source.index(after: next)
-                    } else {
-
-                        next
-                    }
-                lineStart = index
-            } else if code == .lf {
-
-                body(lineStart..<index)
-                index = source.index(after: index)
-                lineStart = index
-            } else {
-                index = source.index(after: index)
+                lineStart = source.index(after: index)
             }
         }
 

@@ -13,8 +13,13 @@ extension [ASCII::ASCII.Code] {
 extension [ASCII::ASCII.Code] {
 
     public init?(ascii s: some StringProtocol) {
-        guard s.allSatisfy({ $0.isASCII }) else { return nil }
-        self = s.utf8.map { (byte: UInt8) -> ASCII::ASCII.Code in .init(byte) }
+        var codes: [ASCII::ASCII.Code] = []
+        codes.reserveCapacity(s.utf8.count)
+        for byte in s.utf8 {
+            guard byte < 0x80 else { return nil }
+            codes.append(ASCII::ASCII.Code(byte))
+        }
+        self = codes
     }
 
     public init(ascii lineEnding: INCITS.`4`.FormatEffectors.Line.Ending) {

@@ -1,0 +1,30 @@
+[
+  {
+    "place": "Sources/INCITS 4/INCITS.4.ASCII.swift lines index",
+    "digest": "09cf769a9a0d28db-82f60a7d557d1870",
+    "claim": "safe",
+    "reason": "The range comes from forEachLine, which gives only a range from lineStart up to an index of source.indices, or up to source.endIndex behind its test lineStart < source.endIndex, so both ends are positions of source.",
+    "writer": 9656
+  },
+  {
+    "place": "Sources/INCITS 4/INCITS.4.ASCII.swift lineCount arithmetic",
+    "digest": "d05562b56e0174ee-dd4c16315ab3a427",
+    "claim": "safe",
+    "reason": "forEachLine calls its body at most once for each CR or LF of source and once for the text after the last one, which holds an element of its own. So the count is at most the number of elements of source, which is an Int.",
+    "writer": 9656
+  },
+  {
+    "place": "Sources/INCITS 4/INCITS.4.ASCII.swift forEachLine index",
+    "digest": "be21f5310bd87607-2add115b3d5e300f",
+    "claim": "safe",
+    "reason": "index comes from the loop for index in source.indices, which gives the positions of source that hold an element, and no others.",
+    "writer": 9656
+  },
+  {
+    "place": "Sources/INCITS 4/INCITS.4.ASCII.swift forEachLine range",
+    "digest": "f3333bd2e795ac43-2add115b3d5e300f",
+    "claim": "safe",
+    "reason": "lineStart is source.startIndex or source.index(after:) of an earlier index of the same loop over source.indices, which goes up, so it is never past index.",
+    "writer": 9656
+  }
+]
