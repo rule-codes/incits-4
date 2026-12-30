@@ -25,21 +25,15 @@ extension `Swift INCITS.4 Tests` {
 
         @Test
         func `CRLF sequence is correct`() {
-            #expect(INCITS.`4`.Character.Control.crlf == [ASCII::ASCII.Code.cr.underlying, ASCII::ASCII.Code.lf.underlying])
+            #expect(ASCII::ASCII.Code.crlf == [.cr, .lf])
         }
 
         @Test
-        func `Case conversion offset is 0x20`() {
-            #expect(INCITS.`4`.Case.Conversion.offset == ASCII::ASCII.Code.sp.underlying)
-            #expect(INCITS.`4`.Case.Conversion.offset == 32)
-        }
-
-        @Test
-        func `Case conversion offset matches letter distance`() {
+        func `The cases of a letter are 0x20 apart`() {
 
             #expect(
                 ASCII.Code.a.underlying &- ASCII.Code.A.underlying
-                    == INCITS.`4`.Case.Conversion.offset
+                    == 0x20
             )
         }
     }

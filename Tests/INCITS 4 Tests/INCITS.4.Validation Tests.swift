@@ -1,3 +1,4 @@
+import Byte
 import Testing
 
 @testable import INCITS_4
@@ -10,37 +11,37 @@ extension `INCITS.4 Tests` {
 extension `INCITS.4 Tests`.`INCITS validates the seven bit ASCII range` {
     @Suite struct `INCITS validation provides its declared operations` {
         @Test func `IsASCII is true for every byte below 0x80`() {
-            #expect(INCITS.`4`.isASCII(0x00))
-            #expect(INCITS.`4`.isASCII(0x41))
-            #expect(INCITS.`4`.isASCII(0x7F))
+            #expect(INCITS.`4`.isASCII(Byte(bitPattern: 0x00)))
+            #expect(INCITS.`4`.isASCII(Byte(bitPattern: 0x41)))
+            #expect(INCITS.`4`.isASCII(Byte(bitPattern: 0x7F)))
         }
 
         @Test func `IsASCII is false for every byte at or above 0x80`() {
-            #expect(!INCITS.`4`.isASCII(0x80))
-            #expect(!INCITS.`4`.isASCII(0xFF))
+            #expect(!INCITS.`4`.isASCII(Byte(bitPattern: 0x80)))
+            #expect(!INCITS.`4`.isASCII(Byte(bitPattern: 0xFF)))
         }
 
         @Test func `IsAllASCII is true when every byte is in range`() {
-            #expect(INCITS.`4`.isAllASCII([UInt8]("Hello".utf8)))
+            #expect(INCITS.`4`.isAllASCII([Byte](utf8: "Hello")))
         }
 
         @Test func `IsAllASCII is false when any byte is out of range`() {
-            #expect(!INCITS.`4`.isAllASCII([0x48, 0x80, 0x49]))
+            #expect(!INCITS.`4`.isAllASCII([Byte](bitPatterns: [0x48, 0x80, 0x49])))
         }
 
         @Test func `IsAllASCII is vacuously true for an empty collection`() {
-            #expect(INCITS.`4`.isAllASCII([UInt8]()))
+            #expect(INCITS.`4`.isAllASCII([Byte]()))
         }
     }
 
     @Suite struct `INCITS validation handles empty inputs and boundary values` {
         @Test func `Boundary byte 0x7F is ASCII and 0x80 is not`() {
-            #expect(INCITS.`4`.isASCII(0x7F))
-            #expect(!INCITS.`4`.isASCII(0x80))
+            #expect(INCITS.`4`.isASCII(Byte(bitPattern: 0x7F)))
+            #expect(!INCITS.`4`.isASCII(Byte(bitPattern: 0x80)))
         }
 
         @Test func `Boundary byte 0x00 is ASCII`() {
-            #expect(INCITS.`4`.isASCII(0x00))
+            #expect(INCITS.`4`.isASCII(Byte(bitPattern: 0x00)))
         }
     }
 

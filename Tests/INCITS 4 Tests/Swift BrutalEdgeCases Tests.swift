@@ -52,14 +52,14 @@ extension `Swift BrutalEdgeCases Tests`.`ASCII operations preserve invariants ac
         @Test(arguments: Array(UInt8(0)...UInt8(127)))
         func `Case conversion is idempotent for every byte`(byte: UInt8) {
             let upper = ASCII.Code(byte)(case: .upper)
-            let upperAgain = ASCII.Code(upper)(case: .upper)
+            let upperAgain = upper(case: .upper)
             #expect(
                 upper == upperAgain,
                 "Uppercase idempotence failed for 0x\(String(byte, radix: 16))"
             )
 
             let lower = ASCII.Code(byte)(case: .lower)
-            let lowerAgain = ASCII.Code(lower)(case: .lower)
+            let lowerAgain = lower(case: .lower)
             #expect(
                 lower == lowerAgain,
                 "Lowercase idempotence failed for 0x\(String(byte, radix: 16))"
@@ -70,7 +70,7 @@ extension `Swift BrutalEdgeCases Tests`.`ASCII operations preserve invariants ac
         func `Case conversion cycles preserve the requested case for every byte`(byte: UInt8) {
 
             if ASCII.Code(byte).isLetter {
-                let cycle = ASCII.Code(ASCII.Code(ASCII.Code(byte)(case: .upper))(case: .lower))(case: .upper)
+                let cycle = ASCII.Code(byte)(case: .upper)(case: .lower)(case: .upper)
                 #expect(
                     cycle == ASCII.Code(byte)(case: .upper),
                     "Case involution failed for 0x\(String(byte, radix: 16))"
@@ -397,11 +397,11 @@ extension `Swift BrutalEdgeCases Tests`.`ASCII operations preserve invariants ac
             let nonLetters = Array(UInt8(0)...UInt8(127)).filter { !ASCII.Code($0).isLetter }
             for byte in nonLetters {
                 #expect(
-                    ASCII.Code(byte)(case: .upper) == byte,
+                    ASCII.Code(byte)(case: .upper) == ASCII.Code(byte),
                     "Non-letter 0x\(String(byte, radix: 16)) should be unchanged by uppercase"
                 )
                 #expect(
-                    ASCII.Code(byte)(case: .lower) == byte,
+                    ASCII.Code(byte)(case: .lower) == ASCII.Code(byte),
                     "Non-letter 0x\(String(byte, radix: 16)) should be unchanged by lowercase"
                 )
             }
@@ -412,14 +412,14 @@ extension `Swift BrutalEdgeCases Tests`.`ASCII operations preserve invariants ac
 
             for byte in (ASCII::ASCII.Code.A.underlying...ASCII::ASCII.Code.Z.underlying) {
                 let lower = ASCII.Code(byte)(case: .lower)
-                let backToUpper = ASCII.Code(lower)(case: .upper)
-                #expect(backToUpper == byte, "Round-trip failed for 0x\(String(byte, radix: 16))")
+                let backToUpper = lower(case: .upper)
+                #expect(backToUpper == ASCII.Code(byte), "Round-trip failed for 0x\(String(byte, radix: 16))")
             }
 
             for byte in (ASCII::ASCII.Code.a.underlying...ASCII::ASCII.Code.z.underlying) {
                 let upper = ASCII.Code(byte)(case: .upper)
-                let backToLower = ASCII.Code(upper)(case: .lower)
-                #expect(backToLower == byte, "Round-trip failed for 0x\(String(byte, radix: 16))")
+                let backToLower = upper(case: .lower)
+                #expect(backToLower == ASCII.Code(byte), "Round-trip failed for 0x\(String(byte, radix: 16))")
             }
         }
 

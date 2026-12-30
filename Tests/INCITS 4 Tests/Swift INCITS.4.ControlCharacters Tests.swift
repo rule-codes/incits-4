@@ -108,14 +108,5 @@ extension `Swift INCITS.4.ControlCharacters Tests`.`ASCII exposes the specified 
                 #expect(ASCII.Code(byte).isControl, "0x\(String(byte, radix: 16)) should be control")
             }
         }
-
-        @Test
-        func `Control constants agree with the standard namespace`() {
-
-            #expect(ASCII::ASCII.Code.nul.underlying == INCITS.`4`.Character.Control.nul)
-            #expect(ASCII::ASCII.Code.lf.underlying == INCITS.`4`.Character.Control.lf)
-            #expect(ASCII::ASCII.Code.cr.underlying == INCITS.`4`.Character.Control.cr)
-            #expect(ASCII::ASCII.Code.del.underlying == INCITS.`4`.Character.Control.del)
-        }
     }
 }

@@ -143,7 +143,7 @@ extension `Swift StringProtocol+INCITS.4 Tests`.`StringProtocol exposes INCITS v
         func `Unchecked ASCII decoding creates string without validation`() {
 
             let codes: [ASCII.Code] = [.H, .e, .l, .l, .o]
-            #expect(String.ascii.unchecked(codes.map(\.underlying)) == "Hello")
+            #expect(String.ascii.unchecked(codes.map(\.byte)) == "Hello")
         }
     }
 

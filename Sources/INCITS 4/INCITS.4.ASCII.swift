@@ -1,4 +1,5 @@
 public import ASCII
+public import Byte
 import Standard_Library_Extensions
 
 extension INCITS.`4` {
@@ -300,22 +301,22 @@ extension INCITS.`4`.ASCII where Source: StringProtocol {
 extension INCITS.`4`.ASCII where Source: StringProtocol {
 
     public static var lf: Source {
-        Source(decoding: [INCITS.`4`.Character.Control.lf], as: UTF8.self)
+        Source(ascii: .lf)
     }
 
     public static var cr: Source {
-        Source(decoding: [INCITS.`4`.Character.Control.cr], as: UTF8.self)
+        Source(ascii: .cr)
     }
 
     public static var crlf: Source {
-        Source(decoding: INCITS.`4`.Character.Control.crlf, as: UTF8.self)
+        Source(ascii: .crlf)
     }
 }
 
 extension INCITS.`4`.ASCII where Source: StringProtocol {
 
-    public static func unchecked(_ bytes: [UInt8]) -> Source {
-        Source(decoding: bytes, as: UTF8.self)
+    public static func unchecked(_ bytes: [Byte]) -> Source {
+        bytes.withUnsafeBytes { unsafe Source(decoding: $0, as: UTF8.self) }
     }
 }
 

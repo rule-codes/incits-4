@@ -427,7 +427,7 @@ extension `Swift String+INCITS.4 Tests`.`Strings expose the INCITS ASCII view` {
             #expect(.ascii.lf == String(decoding: [ASCII::ASCII.Code.lf.underlying], as: UTF8.self))
             #expect(.ascii.cr == String(decoding: [ASCII::ASCII.Code.cr.underlying], as: UTF8.self))
             #expect(
-                .ascii.crlf == String(decoding: INCITS.`4`.Character.Control.crlf, as: UTF8.self)
+                .ascii.crlf == String(ascii: ASCII::ASCII.Code.crlf)
             )
         }
     }

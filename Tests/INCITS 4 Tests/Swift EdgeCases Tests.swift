@@ -514,14 +514,14 @@ extension `Swift EdgeCases Tests`.`ASCII operations respect character boundaries
 
         @Test
         func `Crlf constant is exactly two bytes`() {
-            #expect(INCITS.`4`.Character.Control.crlf.count == 2)
-            #expect(INCITS.`4`.Character.Control.crlf == [ASCII::ASCII.Code.cr.underlying, ASCII::ASCII.Code.lf.underlying])
+            #expect(ASCII::ASCII.Code.crlf.count == 2)
+            #expect(ASCII::ASCII.Code.crlf == [.cr, .lf])
         }
 
         @Test
         func `Crlf order is CR then LF`() {
-            #expect(INCITS.`4`.Character.Control.crlf[0] == ASCII::ASCII.Code.cr.underlying)
-            #expect(INCITS.`4`.Character.Control.crlf[1] == ASCII::ASCII.Code.lf.underlying)
+            #expect(ASCII::ASCII.Code.crlf[0] == .cr)
+            #expect(ASCII::ASCII.Code.crlf[1] == .lf)
         }
     }
 }

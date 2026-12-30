@@ -1,3 +1,4 @@
+import Byte
 import Testing
 
 @testable import INCITS_4
@@ -159,7 +160,7 @@ extension `INCITS.4.ASCII Tests`.`INCITS views expose code and string operations
         }
 
         @Test func `Unchecked decodes bytes without validation`() {
-            let bytes: [UInt8] = [104, 101, 108, 108, 111]
+            let bytes = [Byte](utf8: "hello")
             #expect(INCITS.`4`.ASCII<String>.unchecked(bytes) == "hello")
         }
     }

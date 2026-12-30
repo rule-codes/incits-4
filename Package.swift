@@ -38,6 +38,7 @@ let package = Package(
                     name: "ASCII",
                     package: "ascii"
                 ),
+                .product(name: "Byte", package: "byte"),
                 .product(
                     name: "Standard Library Extensions",
                     package: "standard-library-extensions"

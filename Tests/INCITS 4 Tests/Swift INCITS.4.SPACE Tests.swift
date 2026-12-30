@@ -18,7 +18,6 @@ extension `Swift INCITS.4.SPACE Tests`.`ASCII space obeys its classification and
     struct `Space has the specified ASCII value and classifications` {
         @Test
         func `SPACE constant is 0x20`() {
-            #expect(INCITS.`4`.SPACE.sp == 0x20)
             #expect(ASCII::ASCII.Code.sp.underlying == 0x20)
         }
 
@@ -44,11 +43,6 @@ extension `Swift INCITS.4.SPACE Tests`.`ASCII space obeys its classification and
         func `SPACE is not visible (visible = graphic characters only)`() {
             let sp = ASCII::ASCII.Code.sp
             #expect(!sp.isVisible, "SPACE is printable but not visible (visible = 0x21-0x7E)")
-        }
-
-        @Test
-        func `The direct space constant agrees with the standard namespace`() {
-            #expect(ASCII::ASCII.Code.sp.underlying == INCITS.`4`.SPACE.sp)
         }
     }
 }

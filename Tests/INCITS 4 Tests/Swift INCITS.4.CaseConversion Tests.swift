@@ -35,7 +35,7 @@ extension `Case conversion maps ASCII letters to the requested case` {
 
             let codes = try #require([ASCII.Code](ascii: str))
             let bytesUpper = String.ascii.unchecked(
-                codes.ascii(case: .upper).map(\.underlying)
+                codes.ascii(case: .upper).map(\.byte)
             )
             #expect(strUpper == bytesUpper)
         }
@@ -58,7 +58,7 @@ extension `Case conversion maps ASCII letters to the requested case` {
         func `Lowercase bytes convert to uppercase`(lower: Character, upper: Character) {
             let lowerByte = lower.asciiValue!
             let upperByte = upper.asciiValue!
-            #expect(ASCII.Code(lowerByte)(case: .upper) == upperByte)
+            #expect(ASCII.Code(lowerByte)(case: .upper) == ASCII.Code(upperByte))
         }
 
         @Test(arguments: [
@@ -68,14 +68,14 @@ extension `Case conversion maps ASCII letters to the requested case` {
         func `Uppercase bytes convert to lowercase`(upper: Character, lower: Character) {
             let upperByte = upper.asciiValue!
             let lowerByte = lower.asciiValue!
-            #expect(ASCII.Code(upperByte)(case: .lower) == lowerByte)
+            #expect(ASCII.Code(upperByte)(case: .lower) == ASCII.Code(lowerByte))
         }
 
         @Test(arguments: ["0", "1", "9", "!", "@", " "])
         func `Case conversion preserves bytes outside the letter ranges`(char: Character) {
-            let byte = char.asciiValue!
-            #expect(ASCII.Code(byte)(case: .upper) == byte)
-            #expect(ASCII.Code(byte)(case: .lower) == byte)
+            let code = ASCII.Code(char.asciiValue!)
+            #expect(code(case: .upper) == code)
+            #expect(code(case: .lower) == code)
         }
     }
 
@@ -122,7 +122,6 @@ extension `Case conversion maps ASCII letters to the requested case` {
             let lowerA = Character("a").asciiValue!
             let upperA = Character("A").asciiValue!
             #expect(lowerA - upperA == 32)
-            #expect(lowerA - upperA == INCITS.`4`.Case.Conversion.offset)
         }
 
         @Test(

@@ -49,7 +49,7 @@ extension `Swift Set Character+INCITS.4 Tests`.`Character sets expose ASCII whit
         @Test
         func `Whitespace set matches expected characters`() {
             let expected: [Character] = [" ", "\t", "\n", "\r"].sorted()
-            #expect(INCITS.`4`.whitespaces.compactMap { Character(ascii: $0.underlying) }.sorted() == expected)
+            #expect(INCITS.`4`.whitespaces.compactMap { Character(ascii: $0.byte) }.sorted() == expected)
         }
 
         @Test

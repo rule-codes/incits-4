@@ -1,3 +1,4 @@
+public import Byte
 import Standard_Library_Extensions
 
 extension INCITS.`4`.LineEnding {
@@ -11,12 +12,12 @@ extension INCITS.`4`.LineEnding.Detection {
     public static func detect<S: StringProtocol>(
         _ string: S
     ) -> INCITS.`4`.FormatEffectors.Line.Ending? {
-        let cr = INCITS.`4`.Character.Control.cr
-        let lf = INCITS.`4`.Character.Control.lf
+        let cr = ASCII::ASCII.Code.cr.byte
+        let lf = ASCII::ASCII.Code.lf.byte
         var hasCR = false
         var hasLF = false
         var afterCR = false
-        for byte in string.utf8 {
+        for byte in string.utf8.lazy.map(Byte.init(bitPattern:)) {
             if afterCR && byte == lf { return .crlf }
             afterCR = byte == cr
             if afterCR {
@@ -32,13 +33,13 @@ extension INCITS.`4`.LineEnding.Detection {
 
     @inlinable
     public static func hasMixedLineEndings<S: StringProtocol>(_ string: S) -> Bool {
-        let cr = INCITS.`4`.Character.Control.cr
-        let lf = INCITS.`4`.Character.Control.lf
+        let cr = ASCII::ASCII.Code.cr.byte
+        let lf = ASCII::ASCII.Code.lf.byte
         var hasCRLF = false
         var hasStandaloneCR = false
         var hasStandaloneLF = false
         var afterCR = false
-        for byte in string.utf8 {
+        for byte in string.utf8.lazy.map(Byte.init(bitPattern:)) {
             if afterCR {
                 afterCR = false
                 if byte == lf {

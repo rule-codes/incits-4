@@ -1,14 +1,16 @@
+public import Byte
+
 extension INCITS.`4` {
 
     @_transparent
-    public static func isASCII(_ byte: UInt8) -> Bool {
+    public static func isASCII(_ byte: Byte) -> Bool {
         ASCII::ASCII.isASCII(byte)
     }
 
     @inlinable
     public static func isAllASCII<C: Swift::Collection>(
         _ bytes: C
-    ) -> Bool where C.Element == UInt8 {
+    ) -> Bool where C.Element == Byte {
         ASCII::ASCII.isAllASCII(bytes)
     }
 }
