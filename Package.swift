@@ -18,7 +18,7 @@ let package = Package(
         )
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/incits", branch: "main"),
+        .package(url: "https://github.com/rule-codes/incits-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/ascii",
@@ -33,7 +33,7 @@ let package = Package(
         .target(
             name: "INCITS 4",
             dependencies: [
-                .product(name: "INCITS", package: "incits"),
+                .product(name: "INCITS", package: "incits-publications"),
                 .product(
                     name: "ASCII",
                     package: "ascii"
